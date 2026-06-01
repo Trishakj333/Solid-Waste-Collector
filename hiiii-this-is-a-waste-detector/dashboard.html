@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amphibious Waste Detector Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="dashboard-page" data-mode="land">
+  <div class="environment-layer land-layer" aria-hidden="true">
+    <span class="leaf leaf-a"></span>
+    <span class="leaf leaf-b"></span>
+    <span class="leaf leaf-c"></span>
+    <span class="leaf leaf-d"></span>
+    <span class="leaf leaf-e"></span>
+    <span class="leaf leaf-f"></span>
+  </div>
+  <div class="environment-layer water-layer" aria-hidden="true">
+    <span class="wave wave-a"></span>
+    <span class="wave wave-b"></span>
+    <span class="wave wave-c"></span>
+    <span class="ripple ripple-a"></span>
+    <span class="ripple ripple-b"></span>
+  </div>
+  <header class="dash-header">
+    <a class="brand" href="index.html" aria-label="AquaTerra home">
+      <span class="brand-mark"></span>
+      <span>Amphibious Detector</span>
+    </a>
+    <div class="mode-switch" role="group" aria-label="Operating mode">
+      <button class="mode-button active" type="button" data-mode-button="land">Land Mode</button>
+      <button class="mode-button" type="button" data-mode-button="water">Water Mode</button>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="command-strip" aria-label="System overview">
+      <div>
+        <p class="eyebrow">Mission Control</p>
+        <h1>Amphibious Waste Detector Dashboard</h1>
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="Main sensor values">
+      <article class="metric-card">
+        <div>
+          <p>Waste Distance</p>
+          <strong><span id="distanceValue">18</span> cm</strong>
+        </div>
+        <div class="gauge" aria-label="Waste distance meter">
+          <svg viewBox="0 0 120 120" role="img">
+            <circle class="gauge-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="gauge-ring" id="distanceGauge" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <span>Near</span>
+        </div>
+      </article>
+
+      <article class="metric-card">
+        <div>
+          <p>Waste Type</p>
+          <strong id="wasteType">Plastic Bottle</strong>
+          <small><span id="confidenceValue">91</span>% YOLO confidence</small>
+        </div>
+        <button class="icon-action" type="button" id="simulateYolo" title="Simulate YOLO detection"
+          aria-label="Simulate YOLO detection">AI</button>
+      </article>
+
+      <article class="metric-card">
+        <div>
+          <p>Waste Count</p>
+          <strong id="wasteCount">0</strong>
+          <small id="modeDetail">Land waste details</small>
+        </div>
+        <div class="button-stack">
+          <button class="small-button muted" type="button" id="resetWaste">Reset</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="tool-tabs" aria-label="Dashboard tools">
+      <button class="tool-tab active" type="button" data-panel="cameraPanel">Live Stream</button>
+      <button class="tool-tab" type="button" data-panel="chartsPanel">Collection Charts</button>
+      <button class="tool-tab" type="button" data-panel="locationPanel">Location Heatmap</button>
+      <button class="tool-tab" type="button" data-panel="historyPanel">Collection History</button>
+    </section>
+
+    <section class="panel-grid">
+      <article class="dash-panel active" id="cameraPanel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ESP32-CAM</p>
+            <h2>Live Stream</h2>
+          </div>
+          <span class="status-pill" id="streamStatus">Waiting for URL</span>
+        </div>
+        <form class="stream-form" id="streamForm">
+          <label for="streamUrl">Camera stream URL</label>
+          <div class="input-row">
+            <input id="streamUrl" type="url" placeholder="http://192.168.1.45:81/stream">
+            <button class="primary-action compact" type="submit">Connect</button>
+          </div>
+        </form>
+        <div class="camera-frame" id="cameraFrame">
+          <div class="stream-placeholder" id="streamPlaceholder">
+            <span class="scan-line"></span>
+            <strong>ESP32-CAM Preview</strong>
+            <p>Paste your stream URL while your laptop and camera are on the same Wi-Fi.</p>
+          </div>
+          <img id="streamImage" alt="ESP32-CAM live stream">
+        </div>
+      </article>
+
+      <article class="dash-panel" id="chartsPanel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Collection Analytics</p>
+            <h2>Day-wise and Hour-wise</h2>
+          </div>
+          <button class="small-button" type="button" id="shuffleCharts">Refresh Demo</button>
+        </div>
+        <div class="chart-grid">
+          <div class="chart-box">
+            <h3>Day-wise Collection</h3>
+            <canvas id="dayChart" width="560" height="280"></canvas>
+          </div>
+          <div class="chart-box">
+            <h3>Hour-wise Collection</h3>
+            <canvas id="hourChart" width="560" height="280"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <article class="dash-panel" id="locationPanel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Hotspot Mapping</p>
+            <h2>Location Waste Comparison</h2>
+          </div>
+          <button class="small-button muted" type="button" id="clearLocations">Clear</button>
+        </div>
+        <form class="location-form" id="locationForm">
+          <label for="locationName">Location</label>
+          <input id="locationName" type="text" placeholder="Example: Lake Gate">
+          <label for="locationCount">Waste count</label>
+          <input id="locationCount" type="number" min="1" placeholder="24">
+          <label for="locationMode">Mode</label>
+          <select id="locationMode" aria-label="Collection mode">
+            <option value="land">Land</option>
+            <option value="water">Water</option>
+          </select>
+          <button class="primary-action compact" type="submit">Add Point</button>
+        </form>
+        <div class="map-layout">
+          <div class="heatmap-card">
+            <canvas id="heatmapCanvas" width="680" height="430"></canvas>
+          </div>
+          <div class="chart-box compact-chart">
+            <h3>Location Comparison</h3>
+            <canvas id="locationChart" width="420" height="360"></canvas>
+          </div>
+        </div>
+      </article>
+
+      <article class="dash-panel" id="historyPanel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Collection Log</p>
+            <h2>Waste Collection History</h2>
+          </div>
+          <button class="small-button muted" type="button" id="clearHistory">Clear Log</button>
+        </div>
+        <div class="history-card">
+          <div class="history-list" id="historyList" aria-live="polite"></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

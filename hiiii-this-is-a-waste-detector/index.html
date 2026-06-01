@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amphibious Waste Detector and Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cover-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="AquaTerra home">
+      <span class="brand-mark"></span>
+      <span>Amphibious Detector</span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#project">Project</a>
+      <a href="#workflow">Workflow</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Waste detector project cover">
+      <canvas id="heroScene" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Land + Water Waste Detection Robot</p>
+        <h1>Amphibious Waste Detector and Collector</h1>
+        <p class="hero-copy">
+          A realistic amphibious waste detector concept with ESP32-CAM monitoring,
+          motor-driven movement, YOLO-ready detection, and a conveyor belt collection path.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-action" href="dashboard.html">Enter Dashboard</a>
+          <a class="secondary-action" href="#project">View Project Details</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Project highlights">
+        <article>
+          <span>02</span>
+          <p>Land and water operation</p>
+        </article>
+        <article>
+          <span>CAM</span>
+          <p>ESP32-CAM live view</p>
+        </article>
+        <article>
+          <span>AI</span>
+          <p>YOLO-ready dashboard</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="project" class="section-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Project Details</p>
+        <h2>A practical robot concept for collecting waste on land and water.</h2>
+      </div>
+      <div class="detail-grid">
+        <article class="info-card wide-card">
+          <span class="mini-icon mode-icon"></span>
+          <h3>Project Overview</h3>
+          <p>The Amphibious Waste Detector and Collector is designed as a small amphibious robot that can move across ground and water surfaces, identify visible waste, and guide it toward a conveyor-based collection area while the operator monitors the system locally.</p>
+        </article>
+        <article class="info-card">
+          <span class="mini-icon camera-icon"></span>
+          <h3>Core Hardware</h3>
+          <p>ESP32-CAM for live visual monitoring, motor drivers for controlled movement, and a conveyor mechanism for transferring waste into the collection zone.</p>
+        </article>
+        <article class="info-card">
+          <span class="mini-icon belt-icon"></span>
+          <h3>Collection System</h3>
+          <p>The conveyor belt acts as the transfer mechanism after waste is detected and aligned near the robot intake.</p>
+        </article>
+        <article class="info-card">
+          <span class="mini-icon yolo-icon"></span>
+          <h3>Mission Goal</h3>
+          <p>To make the environment better for all species by supporting cleaner land and water spaces through smart waste detection.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">Detection Flow</p>
+        <h2>From camera feed to collection insight.</h2>
+      </div>
+      <ol class="timeline">
+        <li>
+          <strong>Scan</strong>
+          <span>ESP32-CAM sends a live view from the robot.</span>
+        </li>
+        <li>
+          <strong>Detect</strong>
+          <span>YOLO identifies the object type and confidence.</span>
+        </li>
+        <li>
+          <strong>Collect</strong>
+          <span>The conveyor belt moves waste into the collection area.</span>
+        </li>
+        <li>
+          <strong>Analyze</strong>
+          <span>The dashboard tracks count, distance, trends, and hotspots.</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
